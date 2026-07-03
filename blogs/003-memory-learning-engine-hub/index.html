@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="ja" data-astro-cid-bvzihdzo> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><link rel="icon" type="image/svg+xml" href="/notes/favicon.svg"><link rel="alternate" type="application/rss+xml" title="広浅ノート" href="/notes/rss.xml"><meta name="generator" content="Astro v5.18.1"><link rel="canonical" href="https://hiroasa-note.github.io/notes/blogs/003-memory-learning-engine-hub/"><title>ノート学習を主役にする暗記サポートアプリを作っています</title><meta name="title" content="ノート学習を主役にする暗記サポートアプリを作っています"><meta name="description" content="英検前の単語学習で親子がしんどくなる理由と、ノート学習を主役にした暗記サポートアプリの開発背景をまとめました。"><!-- Open Graph --><meta property="og:type" content="article"><meta property="og:url" content="https://hiroasa-note.github.io/notes/blogs/003-memory-learning-engine-hub/"><meta property="og:title" content="ノート学習を主役にする暗記サポートアプリを作っています"><meta property="og:description" content="英検前の単語学習で親子がしんどくなる理由と、ノート学習を主役にした暗記サポートアプリの開発背景をまとめました。"><meta property="og:image" content="https://hiroasa-note.github.io/notes/ogp.png"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://hiroasa-note.github.io/notes/blogs/003-memory-learning-engine-hub/"><meta property="twitter:title" content="ノート学習を主役にする暗記サポートアプリを作っています"><meta property="twitter:description" content="英検前の単語学習で親子がしんどくなる理由と、ノート学習を主役にした暗記サポートアプリの開発背景をまとめました。"><meta property="twitter:image" content="https://hiroasa-note.github.io/notes/ogp.png"><style>:root{--accent: #2337ff;--accent-dark: #000d8a;--black: 15, 18, 25;--gray: 96, 115, 159;--gray-light: 229, 233, 240;--gray-dark: 34, 41, 57;--gray-gradient: rgba(var(--gray-light), 50%), #fff;--box-shadow: 0 2px 8px rgba(var(--gray), 18%)}body{font-family:Noto Sans JP,Hiragino Sans,Hiragino Kaku Gothic ProN,sans-serif;margin:0;padding:0;text-align:left;background:linear-gradient(var(--gray-gradient)) no-repeat;background-size:100% 600px;word-wrap:break-word;overflow-wrap:break-word;color:rgb(var(--gray-dark));font-size:17px;line-height:1.7}main{width:720px;max-width:calc(100% - 2em);margin:auto;padding:3em 1em}h1,h2,h3,h4,h5,h6{margin:0 0 .5rem;color:rgb(var(--black));line-height:1.2}h1{font-size:2.2em}h2{font-size:1.7em}h3{font-size:1.35em}h4{font-size:1.15em}h5{font-size:1em}strong,b{font-weight:700}a,a:hover{color:var(--accent)}p{margin-bottom:1em}.prose p{margin-bottom:2em}textarea{width:100%;font-size:16px}input{font-size:16px}table{width:100%}img{max-width:100%;height:auto;border-radius:8px}code{padding:2px 5px;background-color:rgb(var(--gray-light));border-radius:2px}pre{padding:1.5em;border-radius:8px}pre>code{all:unset}blockquote{border-left:4px solid var(--accent);padding:0 0 0 20px;margin:0;font-size:1em}hr{border:none;border-top:1px solid rgb(var(--gray-light))}@media(max-width:720px){body{font-size:16px}main{padding:1em}}.sr-only{border:0;padding:0;margin:0;position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px 1px 1px 1px);clip:rect(1px,1px,1px,1px);clip-path:inset(50%);white-space:nowrap}footer[data-astro-cid-sz7xmlte]{padding:2em 1em 6em;background:linear-gradient(var(--gray-gradient)) no-repeat;color:rgb(var(--gray));text-align:center}.social-links[data-astro-cid-sz7xmlte]{display:flex;justify-content:center;gap:1em;margin-top:1em}.social-links[data-astro-cid-sz7xmlte] a[data-astro-cid-sz7xmlte]{text-decoration:none;color:rgb(var(--gray))}.social-links[data-astro-cid-sz7xmlte] a[data-astro-cid-sz7xmlte]:hover{color:rgb(var(--gray-dark))}a[data-astro-cid-eimmu3lg]{display:inline-block;text-decoration:none}a[data-astro-cid-eimmu3lg].active{font-weight:bolder;text-decoration:underline}header[data-astro-cid-3ef6ksr2]{margin:0;padding:0 1em;background:#fff;box-shadow:0 2px 8px rgba(var(--black),5%)}h2[data-astro-cid-3ef6ksr2]{margin:0;font-size:1em}h2[data-astro-cid-3ef6ksr2] a[data-astro-cid-3ef6ksr2],h2[data-astro-cid-3ef6ksr2] a[data-astro-cid-3ef6ksr2].active{text-decoration:none}nav[data-astro-cid-3ef6ksr2]{display:flex;align-items:center;justify-content:space-between}nav[data-astro-cid-3ef6ksr2] a[data-astro-cid-3ef6ksr2]{padding:1em .5em;color:var(--black);border-bottom:4px solid transparent;text-decoration:none}nav[data-astro-cid-3ef6ksr2] a[data-astro-cid-3ef6ksr2].active{text-decoration:none;border-bottom-color:var(--accent)}.social-links[data-astro-cid-3ef6ksr2],.social-links[data-astro-cid-3ef6ksr2] a[data-astro-cid-3ef6ksr2]{display:flex}@media(max-width:720px){.social-links[data-astro-cid-3ef6ksr2]{display:none}}
+main[data-astro-cid-bvzihdzo]{width:calc(100% - 2em);max-width:100%;margin:0}.hero-image[data-astro-cid-bvzihdzo]{width:100%}.hero-image[data-astro-cid-bvzihdzo] img[data-astro-cid-bvzihdzo]{display:block;margin:0 auto;border-radius:12px;box-shadow:var(--box-shadow)}.prose[data-astro-cid-bvzihdzo]{width:720px;max-width:calc(100% - 2em);margin:auto;padding:1em;color:rgb(var(--gray-dark))}.title[data-astro-cid-bvzihdzo]{margin-bottom:1em;padding:1em 0;text-align:center;line-height:1}.title[data-astro-cid-bvzihdzo] h1[data-astro-cid-bvzihdzo]{margin:0 0 .5em}.date[data-astro-cid-bvzihdzo]{margin-bottom:.5em;color:rgb(var(--gray))}.last-updated-on[data-astro-cid-bvzihdzo]{font-style:italic}
+</style></head> <body data-astro-cid-bvzihdzo> <header data-astro-cid-3ef6ksr2> <nav data-astro-cid-3ef6ksr2> <h2 data-astro-cid-3ef6ksr2><a href="/notes/" data-astro-cid-3ef6ksr2>広浅ノート</a></h2> <div class="internal-links" data-astro-cid-3ef6ksr2> <a href="/notes/about/" data-astro-cid-3ef6ksr2="true" data-astro-cid-eimmu3lg> About </a>  </div> </nav> </header>  <main data-astro-cid-bvzihdzo> <article data-astro-cid-bvzihdzo> <div class="hero-image" data-astro-cid-bvzihdzo>  </div> <div class="prose" data-astro-cid-bvzihdzo> <div class="title" data-astro-cid-bvzihdzo> <div class="date" data-astro-cid-bvzihdzo> <time datetime="2026-07-02T00:00:00.000Z"> Jul 2, 2026 </time>  </div> <hr data-astro-cid-bvzihdzo> </div>  <h1 id="ノート学習を主役にする暗記サポートアプリを作っています">ノート学習を主役にする暗記サポートアプリを作っています</h1>
+<p>英検前の単語学習で、親子がしんどくなることがあります。</p>
+<p>子どもは「やった」と言う。</p>
+<p>親も、やっていないわけではないことは分かっている。</p>
+<p>ノートも書いている。</p>
+<p>単語帳も開いている。</p>
+<p>その場では、できているように見える。</p>
+<p>でも、翌日になると出てこない。</p>
+<p>一週間後には、もっと抜けている。</p>
+<p>そしてテスト前になって、</p>
+<p>「前にやったよね？」</p>
+<p>「なんで覚えてないの？」</p>
+<p>「ちゃんとやったの？」</p>
+<p>という会話になってしまう。</p>
+<p>ここで起きているのは、単純な努力不足だけではないと思っています。</p>
+<p>「その日できた」ことと、「翌日も思い出せる」ことは違います。</p>
+<p>暗記学習で難しいのは、やったかどうかだけではありません。</p>
+<p>何を忘れていて、</p>
+<p>何をもう一度やればよくて、</p>
+<p>どこまでできるようになったのかを、</p>
+<p>親子で見失いやすいことです。</p>
+<h2 id="作っているもの">作っているもの</h2>
+<p>いま、ノート学習を主役にする暗記サポートアプリを作っています。</p>
+<p>最初は、英検の単語学習を想定しています。</p>
+<p>ただし、スマホだけで完結する学習アプリを作りたいわけではありません。</p>
+<p>主役はノートです。</p>
+<p>子どもがノートに書く。</p>
+<p>答えを見る。</p>
+<p>自分で丸をつける。</p>
+<p>間違えたものをもう一度思い出す。</p>
+<p>この流れは残したい。</p>
+<p>アプリの役割は、その学習を置き換えることではありません。</p>
+<p>昨日つまずいた単語を見失わないこと。</p>
+<p>その日にできたからといって、覚えた扱いで終わらせないこと。</p>
+<p>何をもう一度出せばよいのかを、親子で確認しやすくすること。</p>
+<p>そのための補助輪として作っています。</p>
+<h2 id="なぜ作っているのか">なぜ作っているのか</h2>
+<p>元小学校教員として、また教育委員会での勤務経験を通して、学習について考える場面が多くありました。</p>
+<p>学校では、子どもが「やったか」は比較的見えます。</p>
+<p>ノートを書いたか。</p>
+<p>プリントを出したか。</p>
+<p>小テストを受けたか。</p>
+<p>宿題を出したか。</p>
+<p>でも、それが翌日も残っているか。</p>
+<p>一週間後も思い出せるか。</p>
+<p>テスト前に自分で引き出せるか。</p>
+<p>ここまでは、なかなか見えにくい。</p>
+<p>家庭でも同じことが起こります。</p>
+<p>親は毎日ずっと横についていられるわけではありません。</p>
+<p>子ども自身も、自分が昨日どこでつまずいたのかを忘れてしまいます。</p>
+<p>そうして、つまずいた場所が流れていく。</p>
+<p>最後は、根性論になりやすい。</p>
+<p>「もっと書きなさい」</p>
+<p>「もっと覚えなさい」</p>
+<p>「ちゃんとやりなさい」</p>
+<p>でも本当は、子どもを責めたいわけではない。</p>
+<p>親も、ずっと管理したいわけではない。</p>
+<p>必要なのは、責めることではなく、見えるようにすることではないか。</p>
+<p>そこから、このアプリを作り始めました。</p>
+<h2 id="このアプリで大事にしていること">このアプリで大事にしていること</h2>
+<p>大事にしているのは、次のようなことです。</p>
+<p>1つ目は、ノートを主役にすることです。</p>
+<p>スマホ画面だけで勉強を完結させるのではなく、子どもが実際に書き、答えを見て、自分で確認する流れを大切にします。</p>
+<p>2つ目は、自動採点にしないことです。</p>
+<p>暗記学習では、自分で答えを見て、自分のノートと比べることにも意味があると考えています。</p>
+<p>3つ目は、「その日できた」で終わらせないことです。</p>
+<p>その場で正解できたとしても、翌日も思い出せるとは限りません。</p>
+<p>大事なのは、忘れたあとにもう一度戻れることです。</p>
+<p>4つ目は、親子の負担を少し減らすことです。</p>
+<p>親が全部覚えておくのではなく、子どもが全部自己管理するのでもなく、昨日つまずいた場所を見失いにくくする。</p>
+<p>それだけでも、家庭学習の声かけは少し変わるかもしれません。</p>
+<h2 id="まずは無料で試せる形を目指しています">まずは無料で試せる形を目指しています</h2>
+<p>最初から大きな教育サービスにするつもりはありません。</p>
+<p>まずは、無料で試せる形を目指しています。</p>
+<p>最初の対象は、英検の単語学習です。</p>
+<p>英検前に単語帳を開いているのに、なかなか定着しない。</p>
+<p>ノートに書いているのに、翌日には抜けている。</p>
+<p>親子で何をもう一度やればよいのか分からなくなる。</p>
+<p>そういう場面で、少し使えるものにしたいと考えています。</p>
+<p>将来的には、英検以外の暗記学習にも広げられる可能性があります。</p>
+<p>漢字。</p>
+<p>理科用語。</p>
+<p>社会用語。</p>
+<p>歴史。</p>
+<p>地理。</p>
+<p>生物。</p>
+<p>暗記が必要な学習には、同じように「その日できた」と「あとで思い出せる」のズレがあります。</p>
+<p>ただ、まずは小さく作ります。</p>
+<p>小さく公開し、使ってくれた人の反応を見ながら、少しずつ改善します。</p>
+<h2 id="関連するnote記事">関連するnote記事</h2>
+<p>このアプリについて、3つの文脈からnoteにも書いています。</p>
+<h3 id="名無しマッチ">名無しマッチ</h3>
+<p>家庭学習・暗記学習・保護者向けの話です。</p>
+<p>「その日できた」は、覚えたとは限らない。
+<a href="https://note.com/nameless_match/n/nb69de99d5441">https://note.com/nameless_match/n/nb69de99d5441</a></p>
+<p>英検前の単語学習で、親子がしんどくなる理由について書いています。</p>
+<h3 id="燃えかすマッチ">燃えかすマッチ</h3>
+<p>元教員として、学校現場で見てきた「やったのに残らない子」の話です。</p>
+<p>学校は「やったか」は見られても、「残ったか」までは見失いやすい
+<a href="https://note.com/match_kasu/n/nb7af03d76b01">https://note.com/match_kasu/n/nb7af03d76b01</a></p>
+<p>学校や家庭で流れてしまいやすい、小さなつまずきについて書いています。</p>
+<h3 id="sfマッチ">SFマッチ</h3>
+<p>AIと一緒に教育アプリを作る、個人開発の実験記録です。</p>
+<p>元教員が、AIと一緒に英検暗記アプリを作っている話
+<a href="https://note.com/kasu_report/n/n9ff5825a3bc0">https://note.com/kasu_report/n/n9ff5825a3bc0</a></p>
+<p>教育経験を、ChatGPTやCodexを使って小さなプロダクトに変える試みについて書いています。</p>
+<h2 id="snsでは暗記学習と家庭学習について発信しています">SNSでは、暗記学習と家庭学習について発信しています</h2>
+<p>ThreadsやXでは、暗記学習や家庭学習について短く発信しています。</p>
+<p>家庭学習で難しいのは、子どもに「やりなさい」と言うことだけではありません。</p>
+<p>何を忘れていて、</p>
+<p>何をもう一度やればよくて、</p>
+<p>どこまでできるようになったのか。</p>
+<p>そこを親子で見失いやすいことも、かなり大きいと思っています。</p>
+<p>SNSでは、そうした家庭学習の見えにくさや、親子のすれ違いについて発信しながら、少しずつこのアプリの考え方も共有していく予定です。</p>
+<h2 id="公開について">公開について</h2>
+<p>アプリは現在開発中です。</p>
+<p>公開できる状態になったら、このページにリンクを追加します。</p>
+<p>まずは無料で試せる形にする予定です。</p>
+<p>このアプリで、英検に必ず合格できると約束するものではありません。</p>
+<p>子どもの学習をすべて自動で管理するものでもありません。</p>
+<p>ただ、昨日つまずいた場所を見失わない。</p>
+<p>その日できたからといって、覚えた扱いで終わらせない。</p>
+<p>親子で、どこに戻ればよいのかを少し見えやすくする。</p>
+<p>そのための、小さな暗記学習の補助輪を作っています。</p>
+<p>「勉強したつもり」で終わらせず、</p>
+<p>「あとで思い出せる」状態へ。</p>
+<p>ノート学習を主役にしたまま、そこを少し支える道具にできればと思っています。</p>  </div> </article> </main> <footer data-astro-cid-sz7xmlte>
+&copy; 2026 © nameless match　一部コンテンツにはAmazon・楽天等のアフィリエイト広告を含みます。
+</footer>  </body></html>
