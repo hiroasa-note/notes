@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="ja" data-astro-cid-tldeq5d5> <head><meta charset="UTF-8"> <meta name="viewport" content="width=device-width"> <link rel="icon" type="image/svg+xml" href="/notes/favicon.svg"> <link rel="alternate" type="application/rss+xml" title="広浅ノート" href="/notes/rss.xml"> <meta name="generator" content="Astro v7.5.2"> <link rel="canonical" href="https://hiroasa-note.github.io/notes/blogs/048-ai-combining-oss/"> <title>AIを使った個人開発は「作る力」より「組み合わせる力」なのかもしれない</title> <meta name="title" content="AIを使った個人開発は「作る力」より「組み合わせる力」なのかもしれない"> <meta name="description" content="SNS運営の仕組みづくりを通して気づいたOSSの価値。既存技術を組み合わせ、自分で実証し、商品や情報資産へとつなげる個人開発の考え方。"> <!-- Open Graph --> <meta property="og:type" content="article"> <meta property="og:url" content="https://hiroasa-note.github.io/notes/blogs/048-ai-combining-oss/"> <meta property="og:title" content="AIを使った個人開発は「作る力」より「組み合わせる力」なのかもしれない"> <meta property="og:description" content="SNS運営の仕組みづくりを通して気づいたOSSの価値。既存技術を組み合わせ、自分で実証し、商品や情報資産へとつなげる個人開発の考え方。"> <meta property="og:image" content="https://hiroasa-note.github.io/notes/ogp.png"> <!-- Twitter --> <meta property="twitter:card" content="summary_large_image"> <meta property="twitter:url" content="https://hiroasa-note.github.io/notes/blogs/048-ai-combining-oss/"> <meta property="twitter:title" content="AIを使った個人開発は「作る力」より「組み合わせる力」なのかもしれない"> <meta property="twitter:description" content="SNS運営の仕組みづくりを通して気づいたOSSの価値。既存技術を組み合わせ、自分で実証し、商品や情報資産へとつなげる個人開発の考え方。"> <meta property="twitter:image" content="https://hiroasa-note.github.io/notes/ogp.png"><style>section[data-astro-cid-ygupc2mm]{border-top:1px solid rgba(var(--gray), .25);margin-top:2rem;padding-top:1rem}.tag-list[data-astro-cid-ygupc2mm]{flex-wrap:wrap;gap:.6rem;padding:0;list-style:none;display:flex}.tag-list[data-astro-cid-ygupc2mm] a[data-astro-cid-ygupc2mm]{border:1px solid rgba(var(--gray),.35);border-radius:.5rem;padding:.25rem .55rem;display:inline-block}
+:root{--accent:#2337ff;--accent-dark:#000d8a;--black:15, 18, 25;--gray:96, 115, 159;--gray-light:229, 233, 240;--gray-dark:34, 41, 57;--gray-gradient:rgba(var(--gray-light), 50%), #fff;--box-shadow:0 2px 8px rgba(var(--gray), 18%)}body{text-align:left;background:linear-gradient(var(--gray-gradient)) no-repeat;word-wrap:break-word;overflow-wrap:break-word;color:rgb(var(--gray-dark));background-size:100% 600px;margin:0;padding:0;font-family:Noto Sans JP,Hiragino Sans,Hiragino Kaku Gothic ProN,sans-serif;font-size:17px;line-height:1.7}main{width:720px;max-width:calc(100% - 2em);margin:auto;padding:3em 1em}h1,h2,h3,h4,h5,h6{color:rgb(var(--black));margin:0 0 .5rem;line-height:1.2}h1{font-size:2.2em}h2{font-size:1.7em}h3{font-size:1.35em}h4{font-size:1.15em}h5{font-size:1em}strong,b{font-weight:700}a,a:hover{color:var(--accent)}p{margin-bottom:1em}.prose p{margin-bottom:2em}textarea{width:100%;font-size:16px}input{font-size:16px}table{width:100%}img{border-radius:8px;max-width:100%;height:auto}code{background-color:rgb(var(--gray-light));border-radius:2px;padding:2px 5px}pre{border-radius:8px;padding:1.5em}pre>code{all:unset}blockquote{border-left:4px solid var(--accent);margin:0;padding:0 0 0 20px;font-size:1em}hr{border:none;border-top:1px solid rgb(var(--gray-light))}@media (width<=720px){body{font-size:16px}main{padding:1em}}.sr-only{clip:rect(1px 1px 1px 1px);clip:rect(1px, 1px, 1px, 1px);clip-path:inset(50%);white-space:nowrap;border:0;width:1px;height:1px;margin:0;padding:0;overflow:hidden;position:absolute!important}footer[data-astro-cid-jo6i4kqk]{background:linear-gradient(var(--gray-gradient)) no-repeat;color:rgb(var(--gray));text-align:center;padding:2em 1em 6em}.social-links[data-astro-cid-jo6i4kqk]{justify-content:center;gap:1em;margin-top:1em;display:flex}.social-links[data-astro-cid-jo6i4kqk] a[data-astro-cid-jo6i4kqk]{color:rgb(var(--gray));text-decoration:none}.social-links[data-astro-cid-jo6i4kqk] a[data-astro-cid-jo6i4kqk]:hover{color:rgb(var(--gray-dark))}a[data-astro-cid-evkijfd6]{text-decoration:none;display:inline-block}a[data-astro-cid-evkijfd6].active{font-weight:bolder;text-decoration:underline}header[data-astro-cid-nen7h5rs]{box-shadow:0 2px 8px rgba(var(--black), 5%);background:#fff;margin:0;padding:0 1em}h2[data-astro-cid-nen7h5rs]{margin:0;font-size:1em}h2[data-astro-cid-nen7h5rs] a[data-astro-cid-nen7h5rs],h2[data-astro-cid-nen7h5rs] a[data-astro-cid-nen7h5rs].active{text-decoration:none}nav[data-astro-cid-nen7h5rs]{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25em;display:flex}nav[data-astro-cid-nen7h5rs] a[data-astro-cid-nen7h5rs]{color:var(--black);border-bottom:4px solid #0000;padding:1em .5em;text-decoration:none}nav[data-astro-cid-nen7h5rs] a[data-astro-cid-nen7h5rs].active{border-bottom-color:var(--accent);text-decoration:none}.internal-links[data-astro-cid-nen7h5rs]{flex-wrap:wrap;align-items:center;display:flex}.social-links[data-astro-cid-nen7h5rs],.social-links[data-astro-cid-nen7h5rs] a[data-astro-cid-nen7h5rs]{display:flex}@media (width<=720px){.social-links[data-astro-cid-nen7h5rs]{display:none}}
+main[data-astro-cid-tldeq5d5]{width:calc(100% - 2em);max-width:100%;margin:0}.hero-image[data-astro-cid-tldeq5d5]{width:100%}.hero-image[data-astro-cid-tldeq5d5] img[data-astro-cid-tldeq5d5]{box-shadow:var(--box-shadow);border-radius:12px;margin:0 auto;display:block}.prose[data-astro-cid-tldeq5d5]{width:720px;max-width:calc(100% - 2em);color:rgb(var(--gray-dark));margin:auto;padding:1em}.title[data-astro-cid-tldeq5d5]{text-align:center;margin-bottom:1em;padding:1em 0;line-height:1}.title[data-astro-cid-tldeq5d5] h1[data-astro-cid-tldeq5d5]{margin:0 0 .5em}.date[data-astro-cid-tldeq5d5]{color:rgb(var(--gray));margin-bottom:.5em}.last-updated-on[data-astro-cid-tldeq5d5]{font-style:italic}
+</style></head> <body data-astro-cid-tldeq5d5> <header data-astro-cid-nen7h5rs> <nav data-astro-cid-nen7h5rs> <h2 data-astro-cid-nen7h5rs><a href="/notes/" data-astro-cid-nen7h5rs>広浅ノート</a></h2> <div class="internal-links" data-astro-cid-nen7h5rs> <a href="/notes/tags/" data-astro-cid-nen7h5rs="true" data-astro-cid-evkijfd6> タグ一覧 </a> <a href="https://shirutera.com/" data-astro-cid-nen7h5rs>シルテラ</a> <a href="/notes/about/" data-astro-cid-nen7h5rs="true" data-astro-cid-evkijfd6> About </a> </div> </nav> </header> <main data-astro-cid-tldeq5d5> <article data-astro-cid-tldeq5d5> <div class="hero-image" data-astro-cid-tldeq5d5>  </div> <div class="prose" data-astro-cid-tldeq5d5> <div class="title" data-astro-cid-tldeq5d5> <div class="date" data-astro-cid-tldeq5d5> <time datetime="2026-12-19T00:00:00.000Z"> Dec 19, 2026 </time>  </div> <hr data-astro-cid-tldeq5d5> </div>  <h1 id="aiを使った個人開発は作る力より組み合わせる力なのかもしれない">AIを使った個人開発は「作る力」より「組み合わせる力」なのかもしれない</h1>
+<p>ChatGPTを使って、SNSの運営を効率化する仕組みを作っている。</p>
+<p>目指しているのは、最初に必要な環境を整えてしまえば、あとはスマートフォンからAIに指示するだけで、投稿の作成や画像の制作、予約投稿までできる仕組みだ。</p>
+<p>その開発を進める中で、あることに気がついた。</p>
+<p>そもそも、これを一から作る必要があるのだろうか。</p>
+<h2 id="きっかけはsnsの図解だった">きっかけはSNSの図解だった</h2>
+<p>Xへの投稿に図解を添えたい。</p>
+<p>せっかく図解を作るのであれば、Instagramにも転用できるようにしたい。</p>
+<p>さらに、画像の制作から予約投稿までをAIに任せられれば、日常的な作業負担をかなり減らせるはずだ。</p>
+<p>現在は、ChatGPT、Googleスプレッドシート、Google Apps Script（GAS）、Bufferなどを組み合わせてSNSを運営している。</p>
+<p>しかし、画像の転送という部分で技術的な問題に直面した。</p>
+<p>そこで、PythonやGitHub Actionsを利用した新しい仕組みを検討し始めた。</p>
+<h2 id="世界の誰かがすでに解決しているのではないか">世界の誰かが、すでに解決しているのではないか</h2>
+<p>AIに相談すれば、プログラムの設計からコードの作成まで進めてくれる。</p>
+<p>プログラミングを専門としていない私にとって、これは非常にありがたい。</p>
+<p>ただ、AIがプログラムを作れるからといって、毎回ゼロから作ることが最善とは限らない。</p>
+<p>世界には膨大な数の開発者がいる。</p>
+<p>私が今困っていることを、すでに誰かが解決している可能性は十分にある。</p>
+<p>そこで注目したのが、OSSという存在だ。</p>
+<h2 id="ossとは何か">OSSとは何か</h2>
+<p>OSSとは、Open Source Software（オープンソースソフトウェア）の略である。</p>
+<p>プログラムのソースコードが公開されており、ライセンスの条件に従って利用したり、改良したり、再配布したりできるソフトウェアのことだ。</p>
+<p>身近なところでは、Linux、Python、WordPressなどもOSSである。</p>
+<p>画像を生成するためのプログラムも、Webサイトを作るための仕組みも、SNSの投稿を管理するシステムも、すでにさまざまなものが公開されている。</p>
+<p>これらを活用すれば、すべてを自分で開発する必要はない。</p>
+<p>必要な部品を探し、組み合わせ、自分の目的に合うように調整すればいい。</p>
+<h2 id="aiの役割はプログラムを書くことだけではない">AIの役割は、プログラムを書くことだけではない</h2>
+<p>これまで私は、AIにプログラムを書いてもらうことを中心に考えていた。</p>
+<p>しかし、AIには別の使い方もある。</p>
+<ul>
+<li>自分の目的に合ったOSSを探す。</li>
+<li>複数のプログラムを比較する。</li>
+<li>既存の仕組みとの相性を調べる。</li>
+<li>必要な機能だけを取り出す。</li>
+<li>不足している部分を補う。</li>
+<li>実際に動作するか検証する。</li>
+</ul>
+<p>AIをプログラマーとしてだけでなく、技術を調査し、選定し、組み合わせる存在として活用するのである。</p>
+<p>この方が、開発時間もAIの利用枠も節約できる可能性がある。</p>
+<h2 id="自分専用の仕組みを汎用的な仕組みにする">自分専用の仕組みを、汎用的な仕組みにする</h2>
+<p>私は現在、複数の異なるテーマや人格を持つアカウントの運営を考えている。</p>
+<p>それぞれのアカウントは独立した存在だが、裏側で使う技術まで別々にする必要はない。</p>
+<p>投稿先やデザイン、文章の方向性などを設定として切り離しておけば、同じプログラムを複数のアカウントで利用できる。</p>
+<p>そして、この考え方をもう少し広げると、自分以外の人にも使えるプログラムになる。</p>
+<p>自分の業務を効率化するために作ったものが、将来的には商品になるかもしれない。</p>
+<p>最初から汎用性を意識しておくことで、業務改善と商品開発を同時に進められる可能性が生まれる。</p>
+<h2 id="商品を作る前に自分で使う">商品を作る前に、自分で使う</h2>
+<p>ただし、最初から販売することを目的にする必要はないと考えている。</p>
+<p>まずは、自分が本当に使える環境を作る。</p>
+<p>実際に使ってみて、便利なのか、安定して動くのか、費用や時間を削減できるのかを確認する。</p>
+<p>そのうえで、ライセンスなどの条件に問題がなければ、商品として提供することを考える。</p>
+<p>OSSにはさまざまなライセンスがあるため、公開されているコードを自由に販売できるとは限らない。利用時には基本的な許諾条件を守り、商品化する段階では再配布や商用利用に関する条件も確認する必要がある。</p>
+<p>では、商品化できなかったら、それまでの開発は無駄になるのだろうか。</p>
+<p>私はそうは思わない。</p>
+<h2 id="売れなくても経験は情報資産になる">売れなくても、経験は情報資産になる</h2>
+<p>実際に使ったOSSの感想。</p>
+<p>環境構築の方法。</p>
+<p>うまくいかなかったことと、その解決方法。</p>
+<p>複数のツールを組み合わせて得られた成果。</p>
+<p>こうした経験は、それ自体が情報として価値を持つ。</p>
+<p>プログラムを販売できなくても、記事やSNSを通じて情報を発信することはできる。</p>
+<p>それが誰かの役に立ち、自分のアカウントの認知度や信用につながるのであれば、開発に費やした時間は無駄ではない。</p>
+<p>自分の業務を改善しながら、商品や情報資産も蓄積していく。</p>
+<p>個人で事業を進めるうえでは、こうした仕組みが重要なのではないかと思う。</p>
+<p><img src="/notes/images/048/oss-diagram.webp" alt="OSS・公式ツールの調査から、AIによる組み合わせ、実証実験、商品化条件の確認を経て、販売または情報発信につなげる流れ"></p>
+<h2 id="ai時代だからこそ作らない判断も大切にしたい">AI時代だからこそ、作らない判断も大切にしたい</h2>
+<p>AIによって、個人でもさまざまなプログラムを作れるようになった。</p>
+<p>しかし、作れることと、作るべきことは違う。</p>
+<p>既存の技術で解決できるなら、それを利用する。</p>
+<p>不足している部分だけを作る。</p>
+<p>まず自分で使い、その成果を商品や情報として社会に還元する。</p>
+<p>AIを使って何かを作る能力だけでなく、何を作らなくていいのかを判断する能力も、これからは重要になるのかもしれない。</p>
+<p>今回検討しているSNS運営の仕組みは、まだ実証実験の前段階にある。</p>
+<p>今後、実際にどこまで実現できるのか、試行錯誤しながら確かめていきたい。</p>
+<hr>
+<p>参考資料</p>
+<ul>
+<li><a href="https://opensource.org/osd">Open Source Initiative</a></li>
+<li><a href="https://github.com/">GitHub</a></li>
+<li><a href="https://docs.github.com/actions">GitHub Actions</a></li>
+<li><a href="https://buffer.com/">Buffer</a></li>
+</ul>
+ <section aria-label="タグと関連記事" data-content-connections="HN-048" data-astro-cid-ygupc2mm> <h2 data-astro-cid-ygupc2mm>テーマ</h2> <ul class="tag-list" data-astro-cid-ygupc2mm> <li data-astro-cid-ygupc2mm><a href="/notes/tags/t02/" data-astro-cid-ygupc2mm>AI活用</a></li><li data-astro-cid-ygupc2mm><a href="/notes/tags/t03/" data-astro-cid-ygupc2mm>業務管理・自動化</a></li><li data-astro-cid-ygupc2mm><a href="/notes/tags/t10/" data-astro-cid-ygupc2mm>SNS運営</a></li> </ul> <h2 data-astro-cid-ygupc2mm>関連記事</h2> <ul data-astro-cid-ygupc2mm> <li data-astro-cid-ygupc2mm><a href="/notes/blogs/011-ai-tools/" data-astro-cid-ygupc2mm>ChatGPT・Gemini・Claudeを使い分ける意味</a></li><li data-astro-cid-ygupc2mm><a href="/notes/blogs/018-sns-automation/" data-astro-cid-ygupc2mm>SNSの自動化は何を楽にするのか</a></li><li data-astro-cid-ygupc2mm><a href="/notes/blogs/034-maintenance-cost/" data-astro-cid-ygupc2mm>便利さにはどれだけの維持費がかかるのか</a></li> </ul> </section>  </div> </article> </main> <footer data-astro-cid-jo6i4kqk>
+&copy; 2026 © nameless match　一部コンテンツにはAmazon・楽天等のアフィリエイト広告を含みます。
+</footer> </body> </html>
